@@ -187,14 +187,13 @@ class HuYaAuto:
             self.msg_logs.append(f"今日虎粮总数: {total}")
 
             if total <= 0:
-                print("[DONE] 暂无虎粮，结束运行")
-                return
+                print("[INFO] 暂无虎粮，跳过送礼，继续房间打卡")
 
             for i, rid in enumerate(self.rooms):
                 num = (total // len(self.rooms) + (1 if i < (total % len(self.rooms)) else 0))
                 print(f"\n>>> 房间: {rid} (目标数量: {num})")
 
-                g_res = self.send_to_room_in_situ(rid, num)
+                g_res = self.send_to_room_in_situ(rid, num) if num > 0 else "无粮跳过送礼"
                 c_res = self.daily_check_in(rid)
 
                 msg = f"{g_res}； {c_res}"
