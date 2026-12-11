@@ -2,7 +2,7 @@ name: 虎牙虎粮自动发放
 
 on:
   schedule:
-    - cron: '30 16 * * *'  # 北京时间 00:01
+    - cron: '30 22 * * *'  # UTC 22:30，对应北京时间次日 06:30
   workflow_dispatch:
     inputs:
       rooms:
@@ -30,7 +30,7 @@ jobs:
           python-version: '3.10'
 
       # ==============================================
-      # ✅ 关键：只装虚拟桌面，不装整个 GNOME 桌面！
+      # ✅ 关键：只装虚拟显示，不装整个 GNOME 桌面！
       # ==============================================
       - name: 安装虚拟显示
         run: sudo apt-get install -y xvfb
